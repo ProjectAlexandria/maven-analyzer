@@ -1,4 +1,4 @@
-FROM openjdk:11 as build
+FROM eclipse-temurin:25 as build
 
 COPY mvnw .
 COPY .mvn .mvn
@@ -7,7 +7,7 @@ COPY src src
 
 RUN chmod +x ./mvnw && ./mvnw clean install
 
-FROM maven:3.8-openjdk-11
+FROM maven:3-eclipse-temurin-25
 
 ENV JAVA_OPTS='-Xmx128m' \
     HEALTHCHECK_URL=http://localhost:8080/actuator/health
