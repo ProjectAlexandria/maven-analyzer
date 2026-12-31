@@ -1,11 +1,11 @@
-FROM maven:3-eclipse-temurin-25 AS build
+FROM maven:3-eclipse-temurin-27 AS build
 
 COPY pom.xml .
 COPY src src
 
 RUN mvn -B -ntp clean install
 
-FROM maven:3-eclipse-temurin-25
+FROM maven:3-eclipse-temurin-27
 
 ENV JAVA_OPTS='-Xmx128m' \
     HEALTHCHECK_URL=http://localhost:8080/actuator/health
